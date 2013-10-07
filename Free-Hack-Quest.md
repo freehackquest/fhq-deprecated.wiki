@@ -3,8 +3,7 @@ I am used Debian server.
 # Configure Apache:
 
 ***
-
-`
+<pre>
 debian# mkdir /var/www/fhq
 debian# echo "<VirtualHost *:80>
         Options -Indexes
@@ -19,7 +18,7 @@ debian# echo "<VirtualHost *:80>
         </Directory>
 </VirtualHost>
 " >> /etc/apache2/sites-available/default
-`
+</pre>
 
 
 
