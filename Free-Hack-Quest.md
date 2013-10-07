@@ -65,13 +65,13 @@ http://www.opennet.ru/tips/info/2061.shtml
 
 configure NFS-server and NFS-client in Debian Lenny
 
-1. Input data
+## Input data
 
    * NFS Server: fhq-sshtasks.example.com, IP address: 192.168.0.100
    * NFS Client: fhq.example.com, IP address: 192.168.0.101
 
 
-2. fhq-sshtasks.example.com
+## fhq-sshtasks.example.com
 
 <pre>
 root@debian# apt-get install nfs-kernel-server nfs-common portmap
@@ -90,7 +90,7 @@ root@debian# crontab -e
 */1 * * * * cd /root && ./create_users.sh
 </pre>
 
-3. fhq.example.com
+## fhq.example.com
 <pre>
 root@debian# apt-get install nfs-common portmap
 root@debian# mkdir /mnt/create_users
