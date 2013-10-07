@@ -5,13 +5,14 @@ I am used Debian server.
 ***
 <pre>
 debian# mkdir /var/www/fhq
-debian# echo "<VirtualHost *:80>
+debian# echo "
+
+VirtualHost *:80>
         Options -Indexes
         DocumentRoot /var/www/fhq
         ServerName fhq.yourserver.com
         ErrorLog /var/log/apache2/fhq-error_log
         CustomLog /var/log/apache2/fhq-access_log common
-
         <Directory /var/www/fhq/conf>
                 Order deny,allow
                 Deny from all
