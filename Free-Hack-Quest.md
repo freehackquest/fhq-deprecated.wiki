@@ -93,12 +93,11 @@ root@debian# crontab -e
 root@debian# apt-get install nfs-common portmap
 root@debian# mkdir /mnt/create_users
 root@debian# mount 192.168.0.100:/home/nfs /mnt/create_users
-   changing file :
-   /var/www/fhq/config/config.php:
+root@debian# nano /var/www/fhq/config/config.php
 
-   $config['nfs_share'] = "/mnt/create_users";
+$config['nfs_share'] = "/mnt/create_users";
 
-   nano /etc/fstab
-   [...]
-   192.168.0.100:/home/nfs /mnt/create_users nfs rw,sync,hard,intr 0 0
+nano /etc/fstab
+[...]
+192.168.0.100:/home/nfs /mnt/create_users nfs rw,sync,hard,intr 0 0
 </pre>
