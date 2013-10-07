@@ -7,7 +7,7 @@ I am used Debian server.
 debian# mkdir /var/www/fhq
 debian# echo "
 
-VirtualHost *:80>
+&lt;VirtualHost *:80>
         Options -Indexes
         DocumentRoot /var/www/fhq
         ServerName fhq.yourserver.com
