@@ -4,8 +4,8 @@ I am used Debian server.
 
 ***
 <pre>
-debian# mkdir /var/www/fhq
-debian# echo "
+root@debian:~# mkdir /var/www/fhq
+root@debian:~# echo "
 
 &lt;VirtualHost *:80>
         Options -Indexes
@@ -21,7 +21,15 @@ debian# echo "
 " >> /etc/apache2/sites-available/default
 </pre>
 
+# Configure MySQL
 
+***
+
+look script ../sql/init_database_freehackquest.sql
+<pre>
+root@debian:~# git clone https://github.com/sea-kg/fhq fhq.github.temp
+root@debian:~# mysql -u root -p -h localhost < fhq.github.temp/sql/init_database_freehackquest.sql
+</pre>
 
 
 
