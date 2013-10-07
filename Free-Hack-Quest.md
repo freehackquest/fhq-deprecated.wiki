@@ -1,10 +1,12 @@
 I am used Debian server.
 
-Configure Apache:
+# Configure Apache:
+
+***
 
 `
-# mkdir /var/www/fhq
-# echo "<VirtualHost *:80>
+debian# mkdir /var/www/fhq
+debian# echo "<VirtualHost *:80>
         Options -Indexes
         DocumentRoot /var/www/fhq
         ServerName fhq.yourserver.com
