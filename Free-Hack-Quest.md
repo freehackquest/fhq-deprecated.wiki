@@ -59,6 +59,8 @@ root@debian# ./run_update.sh
 
 # Configure NFS
 
+***
+
 http://www.opennet.ru/tips/info/2061.shtml
 
 configure NFS-server and NFS-client in Debian Lenny
