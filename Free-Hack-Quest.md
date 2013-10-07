@@ -1,11 +1,11 @@
+I am used Debian server.
+
 Configure Apache:
 
+`
 # mkdir /var/www/fhq
-
-config:
-/etc/apache2/sites-available/default
-
-<VirtualHost *:80>
+# echo "<VirtualHost *:80>
+        Options -Indexes
         DocumentRoot /var/www/fhq
         ServerName fhq.yourserver.com
         ErrorLog /var/log/apache2/fhq-error_log
@@ -16,3 +16,10 @@ config:
                 Deny from all
         </Directory>
 </VirtualHost>
+" >> /etc/apache2/sites-available/default
+`
+
+
+
+
+
