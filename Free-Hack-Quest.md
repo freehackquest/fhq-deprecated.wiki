@@ -13,11 +13,11 @@ debian# echo "
         ServerName fhq.yourserver.com
         ErrorLog /var/log/apache2/fhq-error_log
         CustomLog /var/log/apache2/fhq-access_log common
-        <Directory /var/www/fhq/conf>
+        &lt;Directory /var/www/fhq/conf>
                 Order deny,allow
                 Deny from all
-        </Directory>
-</VirtualHost>
+        &lt;/Directory>
+&lt;/VirtualHost>
 " >> /etc/apache2/sites-available/default
 </pre>
 
