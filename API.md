@@ -7,8 +7,7 @@ URL: http://freehackquest.com/api/security/login.php
 * Method for login user in the the system.
 * Method access for all.
 * In future: http(s)://api.freehackquest.com/security/login/
-
-   Input prameters:
+* Input prameters:
      * email - string, required, Identificator of the user
      * password - string, required, Password of a user
      * client - string, optional, Indentifier for frontend 
