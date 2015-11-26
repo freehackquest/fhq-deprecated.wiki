@@ -1,17 +1,12 @@
 # Intro
 1. API-Functions will be handling parameters GET or POST (anything which you will be used)
-2. 
 
-# Security
-Methods for login, logout, registration and restore password.
+## Login
 
-## Security / Login
-Method for login user in the the system.
-Method access for all.
-
-   URL:
-     * http://freehackquest.com/api/security/login.php
-     * In future: http(s)://api.freehackquest.com/security/login/
+* Method for login user in the the system.
+* Method access for all.
+* URL: http://freehackquest.com/api/security/login.php
+* In future: http(s)://api.freehackquest.com/security/login/
 
    Input prameters:
      * email - string, required, Identificator of the user
