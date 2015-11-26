@@ -11,16 +11,15 @@ URL: http://freehackquest.com/api/security/login.php
      * email - string, required, Identificator of the user
      * password - string, required, Password of a user
      * client - string, optional, Indentifier for frontend 
-
-   Errors:
+* Errors:
      * 1001 Parameter email was not found
      * 1316 Parameter password was not found
      * 1002 email or/and password was not found in system 
 
-  2.2. Logout
+## Logout
 
-  2.3. Registration
+## Registration
 
-  2.4. Restore password
+## Restore password
 
-3. todo
+## todo
