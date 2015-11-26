@@ -5,9 +5,9 @@
 # Security
 Methods for login, logout, registration and restore password.
 
-  2.1. Login
-   Method for login user in the the system.
-   Method access for all.
+## Security / Login
+Method for login user in the the system.
+Method access for all.
 
    URL:
      * http://freehackquest.com/api/security/login.php
