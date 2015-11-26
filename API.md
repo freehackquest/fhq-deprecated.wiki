@@ -4,8 +4,8 @@
 ## Login
 
 * Method for login user in the the system.
-* Method access for all.
-* URL: http://freehackquest.com/api/security/login.php
+* Method access for all. 
+* URL: http://freehackquest.com/api/security/login.php .
 * In future: http(s)://api.freehackquest.com/security/login/
 
    Input prameters:
