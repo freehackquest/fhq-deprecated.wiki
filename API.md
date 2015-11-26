@@ -1,8 +1,8 @@
-look html: http://freehackquest.com/api/?html
+# Intro
+1. API-Functions will be handling parameters GET or POST (anything which you will be used)
+2. 
 
-API-Functions will be handling parameters GET or POST (anything which you will be used)
-
-2. Security
+# Security
 Methods for login, logout, registration and restore password.
 
   2.1. Login
