@@ -2,10 +2,10 @@
 1. API-Functions will be handling parameters GET or POST (anything which you will be used)
 
 ## Login
+http://freehackquest.com/api/security/login.php .
 
 * Method for login user in the the system.
 * Method access for all. 
-* URL: http://freehackquest.com/api/security/login.php .
 * In future: http(s)://api.freehackquest.com/security/login/
 
    Input prameters:
