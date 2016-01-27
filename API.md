@@ -1,114 +1,147 @@
-#Statistics
-Methods for work with statistics
-## Answer List
+#Public
+Methods for get public info
+## Public info
 
- Method will be returned answer list for monitoring by users
-
-
-This function access admin only
-
-
-URL: http://freehackquest.com/api/statistics/answerlist.php
-
-Input params
-
- * gamename - (string) filter by gamename or empty
- * token - (guid) secret token
- * questid - (string) filter by questid or empty
- * gameid - (string) filter by game id or empty
- * onpage - (integer) records on page - need for pagging
- * page - (integer) number of page - need for pagging
- * table - (string) (active or backup)
- * questname - (string) filter by questname or empty
- * user - (string) filter by user nick or email or empty
- * passed - (string) filter by passed or empty
- * userid - (string) filter by user id or empty
- * questsubject - (string) filter by questsubject or empty
-
-Errors
- * Error 1068 access denie. you must be admin.
- * Error 1074 Errors in database
- * Error 1075 Errors in database
- * Error 1072 parameter "page" must be numeric
- * Error 1073 parameter "onpage" must be numeric
- * Error 1071 parameter "table" must be "active" or "backup"
-
-## Statistics List
-
- Method will be returned statistics info
+ this is method send public information, for example:
+ cities, quests, winners
 
 
 This function access all
 
 
-URL: http://freehackquest.com/api/statistics/list.php
+URL: http://freehackquest.com/api/public/info.php
 
 Input params
 
- * questname - (string) search by name or substring from quest name
- * questid - (integer) quest id
- * onpage - (integer) records on page - need for pagging
- * page - (integer) number of page - need for pagging
- * token - (guid) token
- * questsubject - (string) look in types
 
 Errors
- * Error 1285 parameter "onpage" must be numeric
- * Error 1284 Parameter "page" must be numeric
- * Error 1286 Parameter "questid" must be numeric or empty
- * Error 1078 Errors in database
- * Error 1079 Errors in database
- * Error 1076 "Parameter gameid must be not 0."
- * Error 1077 Parameter "gameid" must be numeric
- * Error 1330 Parameter "gameid" does not found
- * Error 1102 Errors in database
+ * Error 1283 Errors in database
+ * Error 1282 Errors in database
+ * Error 1289 Errors in database
+ * Error 1288 Errors in database
+ * Error 1290 Errors in database
+ * Error 1291 Errors in database
 
-## Skills List
+## Enums
 
- Method will be returned skill list
+ list of some types, for example:
+ questTypes, questStates, userStatuses and etc.
 
 
 This function access all
 
 
-URL: http://freehackquest.com/api/statistics/skills.php
+URL: http://freehackquest.com/api/public/types.php
 
 Input params
 
- * token - (string) token
- * onpage - (integer) records on page - need for pagging
- * page - (integer) number of page - need for pagging
- * user - (string) filter by user nick
- * userid - (integer) filter by userid
- * questsubject - (string) look in types
 
 Errors
- * Error 1069 Errors in database
- * Error 1186 parameter "onpage" must be numeric
- * Error 1189 Errors in database
- * Error 1070 Parameter "page" must be numeric
- * Error 1187 Errors in database
 
-## User Answer List
+#Security
+Methods for login, logout, registration and restore password.
+## Login
 
- Method will be returned answer list for current user and questid
+ Method for login user in the system
+
+
+This function access all
+
+
+URL: http://freehackquest.com/api/security/login.php
+
+Input params
+
+ * password - (string) Password of a user
+ * client - (string) Indentifier for frontend
+ * email - (string) Identificator of the user
+
+Errors
+ * Error 1316 Parameter password was not found
+ * Error 1002 email or/and password was not found in system 
+ * Error 1001 Parameter email was not found
+
+## Logout
+
+ Methods for logout from system
 
 
 This function access authorized users
 
 
-URL: http://freehackquest.com/api/statistics/user_answers.php
+URL: http://freehackquest.com/api/security/logout.php
 
 Input params
 
- * token - (string) token
- * questid - (integer) Identificator of the quest
+ * token - (string) access token for user
 
 Errors
- * Error 1087 parameter "questid" must be numeric
- * Error 1086 Not found parameter "questid"
- * Error 1085 $message
- * Error 1084 Errors in database
+
+## Registration
+
+ Method for registration in the system.
+
+
+This function access all
+
+
+URL: http://freehackquest.com/api/security/registration.php
+
+Input params
+
+ * client - (string) indentifier of frontend
+ * captcha - (string) here -> api/captcha.php
+ * email - (string) user's email
+
+Errors
+ * Error 1043 Parameter captcha was not found
+ * Error 1287 [Registration] Sorry registration is broken. Please send report to the admin about this.
+ * Error 1192 [Registration] This e-mail was already registered.
+ * Error 1011 [Registration] Invalid e-mail address.
+ * Error 1012 [Registration] Captcha is not correct, please "Refresh captcha" and try again
+ * Error 1013 Parameter email was not found
+
+## Restore password
+
+ Methods for restore user password.
+
+
+This function access all
+
+
+URL: http://freehackquest.com/api/security/restore.php
+
+Input params
+
+ * client - (string) indentifier of frontend
+ * captcha - (string) here -> api/captcha.php
+ * email - (string) User's email
+
+Errors
+ * Error 1042 [Restore] This e-mail was not registered.
+ * Error 1315 [Restore] Sorry restore is broken. Please send report to the admin about this.
+ * Error 1040 [Restore] Captcha is not correct, please "Refresh captcha" and try again
+ * Error 1041 [Restore] Invalid e-mail address. 
+ * Error 1038 Parameter email was not found
+ * Error 1039 Parameter captcha was not found
+
+#Updates
+Methods for update database
+## Install Updates
+
+ Method for install updates for database
+
+
+This function access admin only
+
+
+URL: http://freehackquest.com/api/updates/install_updates.php
+
+Input params
+
+
+Errors
+ * Error 1007 This function allowed only for admin
 
 #Users
 Methods for work with users
@@ -495,156 +528,6 @@ Errors
  * Error 1049 Problem with convert image: '.$e->getMessage());
  * Error 1048 File are not png-image
 
-#Admin
-Methods for admin only
-## Settings
-
- returned all config. Passwords will be removed.
-
-
-This function access only admin
-
-
-URL: http://freehackquest.com/api/admin/settings.php
-
-Input params
-
- * token - (guid) secret token
-
-Errors
- * Error 1280 This method only for admin
-
-#Events
-Events/News from the system or by admin
-## Calculate events after some id
-
- Method for calculate last events
-
-
-This function access all
-
-
-URL: http://freehackquest.com/api/events/count.php
-
-Input params
-
- * type - (string) filter by type
- * id - (integer) after this id will be calculate count of events
-
-Errors
- * Error 1227 Errors in database
- * Error 1226 id must be integer
- * Error 1225 Not found parameter "id"
-
-## Delete event
-
- Method for remove event
-
-
-This function access admin
-
-
-URL: http://freehackquest.com/api/events/delete.php
-
-Input params
-
- * token - (string) access token
- * id - (integer) id of event
-
-Errors
- * Error 1006 Errors in database
- * Error 1005 incorrect id
- * Error 1004 not found parameter id
- * Error 1003 access denie. you must be admin.
-
-## Get event
-
- Method for get event info
-
-
-This function access all
-
-
-URL: http://freehackquest.com/api/events/get.php
-
-Input params
-
- * id - (integer) id of event
-
-Errors
- * Error 1223 Errors in database
- * Error 1222 not found event with this id
- * Error 1221 incorrect id
- * Error 1220 not found parameter id
-
-## Insert event
-
- Method for insert event
-
-
-This function access admin
-
-
-URL: http://freehackquest.com/api/events/insert.php
-
-Input params
-
- * token - (string) token
- * type - (string) type of event
- * message - (string) message of event
-
-Errors
- * Error 1230 access denie. you must be admin.
- * Error 1231 not found parameter type
- * Error 1232 not found parameter message
- * Error 1233 message must be informative! (more than 3 character)
-
-## List of events
-
- Method returned list of last events
-
-
-This function access authorized users
-
-
-URL: http://freehackquest.com/api/events/list.php
-
-Input params
-
- * token - (string) access token for user
- * type - (string) filter by type (or empty)
- * id - (integer) all events after 'id' (or -1 = last 50 records)
-
-Errors
- * Error 1185 Errors in database
- * Error 1229 Errors in database
- * Error 1228 Id must be integer
-
-## Update event
-
- Method for update event
-
-
-This function access admin
-
-
-URL: http://freehackquest.com/api/events/update.php
-
-Input params
-
- * token - (string) access token for user
- * type - (string) type of event
- * id - (integer) identificztor of event
- * message - (string) message of event
-
-Errors
- * Error 1256 not found parameter message
- * Error 1257 incorrect id
- * Error 1254 not found parameter id
- * Error 1255 not found parameter type
- * Error 1253 access denie. you must be admin.
- * Error 1258 Errors in database
-
 #Games
 Methods for work with games
 ## Choose Game
@@ -931,24 +814,6 @@ Errors
  * Error 1058 Errors in database
  * Error 1329 Error with files '.$_FILES[$filename]["error"]);
 
-#Updates
-Methods for update database
-## Install Updates
-
- Method for install updates for database
-
-
-This function access admin only
-
-
-URL: http://freehackquest.com/api/updates/install_updates.php
-
-Input params
-
-
-Errors
- * Error 1007 This function allowed only for admin
-
 #Quests
 Methods for work with quests
 ## Delete Quest
@@ -1234,132 +1099,136 @@ Errors
  * Error 1023 $message
  * Error 1028 e->getMessage()
 
-#Security
-Methods for login, logout, registration and restore password.
-## Login
+#Events
+Events/News from the system or by admin
+## Calculate events after some id
 
- Method for login user in the system
+ Method for calculate last events
 
 
 This function access all
 
 
-URL: http://freehackquest.com/api/security/login.php
+URL: http://freehackquest.com/api/events/count.php
 
 Input params
 
- * password - (string) Password of a user
- * client - (string) Indentifier for frontend
- * email - (string) Identificator of the user
+ * type - (string) filter by type
+ * id - (integer) after this id will be calculate count of events
 
 Errors
- * Error 1316 Parameter password was not found
- * Error 1002 email or/and password was not found in system 
- * Error 1001 Parameter email was not found
+ * Error 1227 Errors in database
+ * Error 1226 id must be integer
+ * Error 1225 Not found parameter "id"
 
-## Logout
+## Delete event
 
- Methods for logout from system
+ Method for remove event
+
+
+This function access admin
+
+
+URL: http://freehackquest.com/api/events/delete.php
+
+Input params
+
+ * token - (string) access token
+ * id - (integer) id of event
+
+Errors
+ * Error 1006 Errors in database
+ * Error 1005 incorrect id
+ * Error 1004 not found parameter id
+ * Error 1003 access denie. you must be admin.
+
+## Get event
+
+ Method for get event info
+
+
+This function access all
+
+
+URL: http://freehackquest.com/api/events/get.php
+
+Input params
+
+ * id - (integer) id of event
+
+Errors
+ * Error 1223 Errors in database
+ * Error 1222 not found event with this id
+ * Error 1221 incorrect id
+ * Error 1220 not found parameter id
+
+## Insert event
+
+ Method for insert event
+
+
+This function access admin
+
+
+URL: http://freehackquest.com/api/events/insert.php
+
+Input params
+
+ * token - (string) token
+ * type - (string) type of event
+ * message - (string) message of event
+
+Errors
+ * Error 1230 access denie. you must be admin.
+ * Error 1231 not found parameter type
+ * Error 1232 not found parameter message
+ * Error 1233 message must be informative! (more than 3 character)
+
+## List of events
+
+ Method returned list of last events
 
 
 This function access authorized users
 
 
-URL: http://freehackquest.com/api/security/logout.php
+URL: http://freehackquest.com/api/events/list.php
 
 Input params
 
  * token - (string) access token for user
+ * type - (string) filter by type (or empty)
+ * id - (integer) all events after 'id' (or -1 = last 50 records)
 
 Errors
+ * Error 1185 Errors in database
+ * Error 1229 Errors in database
+ * Error 1228 Id must be integer
 
-## Registration
+## Update event
 
- Method for registration in the system.
-
-
-This function access all
+ Method for update event
 
 
-URL: http://freehackquest.com/api/security/registration.php
+This function access admin
+
+
+URL: http://freehackquest.com/api/events/update.php
 
 Input params
 
- * client - (string) indentifier of frontend
- * captcha - (string) here -> api/captcha.php
- * email - (string) user's email
+ * token - (string) access token for user
+ * type - (string) type of event
+ * id - (integer) identificztor of event
+ * message - (string) message of event
 
 Errors
- * Error 1043 Parameter captcha was not found
- * Error 1287 [Registration] Sorry registration is broken. Please send report to the admin about this.
- * Error 1192 [Registration] This e-mail was already registered.
- * Error 1011 [Registration] Invalid e-mail address.
- * Error 1012 [Registration] Captcha is not correct, please "Refresh captcha" and try again
- * Error 1013 Parameter email was not found
-
-## Restore password
-
- Methods for restore user password.
-
-
-This function access all
-
-
-URL: http://freehackquest.com/api/security/restore.php
-
-Input params
-
- * client - (string) indentifier of frontend
- * captcha - (string) here -> api/captcha.php
- * email - (string) User's email
-
-Errors
- * Error 1042 [Restore] This e-mail was not registered.
- * Error 1315 [Restore] Sorry restore is broken. Please send report to the admin about this.
- * Error 1040 [Restore] Captcha is not correct, please "Refresh captcha" and try again
- * Error 1041 [Restore] Invalid e-mail address. 
- * Error 1038 Parameter email was not found
- * Error 1039 Parameter captcha was not found
-
-#Public
-Methods for get public info
-## Public info
-
- this is method send public information, for example:
- cities, quests, winners
-
-
-This function access all
-
-
-URL: http://freehackquest.com/api/public/info.php
-
-Input params
-
-
-Errors
- * Error 1283 Errors in database
- * Error 1282 Errors in database
- * Error 1289 Errors in database
- * Error 1288 Errors in database
- * Error 1290 Errors in database
- * Error 1291 Errors in database
-
-## Enums
-
- list of some types, for example:
- questTypes, questStates, userStatuses and etc.
-
-
-This function access all
-
-
-URL: http://freehackquest.com/api/public/types.php
-
-Input params
-
-
-Errors
+ * Error 1256 not found parameter message
+ * Error 1257 incorrect id
+ * Error 1254 not found parameter id
+ * Error 1255 not found parameter type
+ * Error 1253 access denie. you must be admin.
+ * Error 1258 Errors in database
 
 #Feedback
 Methods for work with feedback
@@ -1563,4 +1432,135 @@ Errors
  * Error 1275 access denie. you must be admin.
  * Error 1276 not found parameter id
  * Error 1277 Errors in database
+
+#Statistics
+Methods for work with statistics
+## Answer List
+
+ Method will be returned answer list for monitoring by users
+
+
+This function access admin only
+
+
+URL: http://freehackquest.com/api/statistics/answerlist.php
+
+Input params
+
+ * gamename - (string) filter by gamename or empty
+ * token - (guid) secret token
+ * questid - (string) filter by questid or empty
+ * gameid - (string) filter by game id or empty
+ * onpage - (integer) records on page - need for pagging
+ * page - (integer) number of page - need for pagging
+ * table - (string) (active or backup)
+ * questname - (string) filter by questname or empty
+ * user - (string) filter by user nick or email or empty
+ * passed - (string) filter by passed or empty
+ * userid - (string) filter by user id or empty
+ * questsubject - (string) filter by questsubject or empty
+
+Errors
+ * Error 1068 access denie. you must be admin.
+ * Error 1074 Errors in database
+ * Error 1075 Errors in database
+ * Error 1072 parameter "page" must be numeric
+ * Error 1073 parameter "onpage" must be numeric
+ * Error 1071 parameter "table" must be "active" or "backup"
+
+## Statistics List
+
+ Method will be returned statistics info
+
+
+This function access all
+
+
+URL: http://freehackquest.com/api/statistics/list.php
+
+Input params
+
+ * questname - (string) search by name or substring from quest name
+ * questid - (integer) quest id
+ * onpage - (integer) records on page - need for pagging
+ * page - (integer) number of page - need for pagging
+ * token - (guid) token
+ * questsubject - (string) look in types
+
+Errors
+ * Error 1285 parameter "onpage" must be numeric
+ * Error 1284 Parameter "page" must be numeric
+ * Error 1286 Parameter "questid" must be numeric or empty
+ * Error 1078 Errors in database
+ * Error 1079 Errors in database
+ * Error 1076 "Parameter gameid must be not 0."
+ * Error 1077 Parameter "gameid" must be numeric
+ * Error 1330 Parameter "gameid" does not found
+ * Error 1102 Errors in database
+
+## Skills List
+
+ Method will be returned skill list
+
+
+This function access all
+
+
+URL: http://freehackquest.com/api/statistics/skills.php
+
+Input params
+
+ * token - (string) token
+ * onpage - (integer) records on page - need for pagging
+ * page - (integer) number of page - need for pagging
+ * user - (string) filter by user nick
+ * userid - (integer) filter by userid
+ * questsubject - (string) look in types
+
+Errors
+ * Error 1069 Errors in database
+ * Error 1186 parameter "onpage" must be numeric
+ * Error 1189 Errors in database
+ * Error 1070 Parameter "page" must be numeric
+ * Error 1187 Errors in database
+
+## User Answer List
+
+ Method will be returned answer list for current user and questid
+
+
+This function access authorized users
+
+
+URL: http://freehackquest.com/api/statistics/user_answers.php
+
+Input params
+
+ * token - (string) token
+ * questid - (integer) Identificator of the quest
+
+Errors
+ * Error 1087 parameter "questid" must be numeric
+ * Error 1086 Not found parameter "questid"
+ * Error 1085 $message
+ * Error 1084 Errors in database
+
+#Admin
+Methods for admin only
+## Settings
+
+ returned all config. Passwords will be removed.
+
+
+This function access only admin
+
+
+URL: http://freehackquest.com/api/admin/settings.php
+
+Input params
+
+ * token - (guid) secret token
+
+Errors
+ * Error 1280 This method only for admin
 
