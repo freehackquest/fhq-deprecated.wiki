@@ -48,16 +48,18 @@
 		}
 	};
 
-## How test it
+Test page:
 
-* Test plugin page:
+[[develop_plugin_tools_01.png]]
 
+
+## How test your plugin
 
 * Open in editor html file: "docs/develop_plugin_tools.html"
 * change line ```<script src="../www/js/fhq.plugins/tools_base64/index.js"></script>``` to ```<script src="../www/js/fhq.plugins/tools_example/index.js"></script>```
 * change line ```window.tools_base64.init($('.toolinfo'));``` to ```window.tools_example.init($('.toolinfo'));```
 
-
+[[develop_plugin_tools_02.png]]
 
 ## How it works on real system
 
