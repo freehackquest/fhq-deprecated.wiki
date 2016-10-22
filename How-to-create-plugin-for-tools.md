@@ -1,9 +1,9 @@
 # How to create plugin for tools
 
-* create directory in "www/js/fhq.plugins" with prefix: "tools_" (Example: tools_example)
-* Create index.js file (Example: www/js/fhq.plugins/tools_example/index.js)
+* Create directory in "www/js/fhq.plugins" with prefix: "tools_" (Example: tools_example)
+* Create index.js file (Example: "www/js/fhq.plugins/tools_example/index.js")
 
-## Index js file example 
+## index.js file example
 
 	window.tools_example = new function() {
 		this.prefix = 'tools_example';
@@ -50,14 +50,18 @@
 
 ## How test it
 
+* Test plugin page:
+
+
 * Open in editor html file: "docs/develop_plugin_tools.html"
 * change line ```<script src="../www/js/fhq.plugins/tools_base64/index.js"></script>``` to ```<script src="../www/js/fhq.plugins/tools_example/index.js"></script>```
 * change line ```window.tools_base64.init($('.toolinfo'));``` to ```window.tools_example.init($('.toolinfo'));```
 
 
+
 ## How it works on real system
 
-* FHQ core will be loaded file "www/js/fhq.plugins/plugins.js" with description, plugin name, plugin id and plugin localization to main context
+* FHQ core will be loaded file "www/js/fhq.plugins/plugins.js" with descriptions, plugin names, plugin identificators and plugin localizations to main context
 * When user opened page with tools, FHQ core show list of available plugins
 * When user click on plugin in list, FHQ core try load plugin from fhq.plugins/tools_*/index.js (use jquery/getScript)
 * After load script call init function with argumenet $('.some_container')
