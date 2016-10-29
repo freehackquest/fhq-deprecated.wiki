@@ -1,7 +1,7 @@
 # How to create plugin for tools
 
-* Create directory in "www/js/fhq.plugins" with prefix: "tools_" (Example: tools_example)
-* Create index.js file (Example: "www/js/fhq.plugins/tools_example/index.js")
+* Create directory in "tools/js/fhq.tools" with prefix: "tools_" (Example: tools_example)
+* Create index.js file (Example: "tools/js/fhq.tools/tools_example/index.js")
 
 ## index.js file example
 
@@ -48,21 +48,14 @@
 		}
 	};
 
-Test page:
-
-[[develop_plugin_tools_01.png]]
-
 ## How test your plugin
 
-* Open in editor html file: "test/develop_plugin_tools.html"
-* change line ```<script src="../www/js/fhq.plugins/tools_base64/index.js"></script>``` to ```<script src="../www/js/fhq.plugins/tools_example/index.js"></script>```
-* change line ```window.tools_base64.init($('.toolinfo'));``` to ```window.tools_example.init($('.toolinfo'));```
-
-[[develop_plugin_tools_02.png]]
+* Open in editor js file: "tools/js/fhq.tools.js"
+* Add your tool to array window.fhq.tools like another plugins
 
 ## How it works on real system
 
-* FHQ core will be loaded file "www/js/fhq.plugins/plugins.js" with descriptions, plugin names, plugin identificators and plugin localizations to main context
-* When user opened page with tools, FHQ core show list of available plugins
-* When user click on plugin in list, FHQ core try load plugin from fhq.plugins/tools_*/index.js (use jquery/getScript)
+* FHQ core will be loaded file "tools/js/fhq.tools.js" with descriptions, tools names, tools identificators and tools localizations to main context
+* When user opened page with tools, FHQ core show list of available tools
+* When user click on plugin in list, FHQ core try load plugin from fhq.tools/tools_*/index.js (use jquery/getScript)
 * After load script call init function with argumenet $('.some_container')
