@@ -57,5 +57,5 @@
 
 * FHQ core will be loaded file "tools/js/fhq.tools.js" with descriptions, tools names, tools identificators and tools localizations to main context
 * When user opened page with tools, FHQ core show list of available tools
-* When user click on plugin in list, FHQ core try load plugin from fhq.tools/tools_*/index.js (use jquery/getScript)
+* When user click on plugin in list, FHQ core try load plugin from fhq.tools/tools_*/index.js (use script element)
 * After load script call init function with argumenet $('.some_container')
